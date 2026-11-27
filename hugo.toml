@@ -91,6 +91,17 @@ disableKinds = ["taxonomy", "term"]
     baseName = "calendar"
     isPlainText = true
 
+  # Plain-text mailing list drafts. Emitted only for meetings that opt in by
+  # listing them in the page's own `outputs` (see README.md).
+  [outputFormats.announcement]
+    mediaType = "text/plain"
+    baseName = "announcement"
+    isPlainText = true
+  [outputFormats.cfp]
+    mediaType = "text/plain"
+    baseName = "cfp"
+    isPlainText = true
+
 [outputs]
   home = ["html", "rss", "calendar"]
   section = ["html", "rss"]

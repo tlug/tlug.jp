@@ -1,0 +1,65 @@
+{{- /* Plain-text meeting announcement for the mailing list, served at
+       /meetings/<slug>/announcement.txt. Opt in per meeting via `outputs`
+       in the page's frontmatter. Line one is the subject, then a blank
+       line, then the body. */ -}}
+{{- $loc := partial "location-resolve.html" . -}}
+{{- $dateLong := partial "meeting-date.html" (dict "page" . "format" "long") -}}
+{{- $dateFull := partial "meeting-date.html" (dict "page" . "format" "full") -}}
+{{- $time := partial "meeting-time.html" . -}}
+{{- $when := $dateFull -}}
+{{- with $time -}}
+  {{- $when = printf "%s, %s" $dateFull . -}}
+{{- end -}}
+{{- $lines := slice
+      (printf "Subject: [announcement] %s, %s" .Title $dateLong)
+      ""
+      (printf "The next TLUG %s is on" (lower .Title))
+      (printf "  %s" $when)
+-}}
+{{- with $loc.name -}}
+  {{- $lines = $lines | append "" "Venue:" (printf "  %s" .) -}}
+  {{- range $loc.address -}}
+    {{- $lines = $lines | append (printf "  %s" .) -}}
+  {{- end -}}
+  {{- with $loc.google -}}
+    {{- $lines = $lines | append (printf "  %s" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- with .Params.virtual -}}
+  {{- $lines = $lines | append "" "Attending online:" (printf "  %s" .) -}}
+{{- end -}}
+{{- with .Params.schedule -}}
+  {{- $lines = $lines | append "" "Schedule:" -}}
+  {{- range . -}}
+    {{- $text := .title -}}
+    {{- with .presenter | default .note -}}
+      {{- $text = printf "%s (%s)" $text . -}}
+    {{- end -}}
+    {{- if .canceled -}}
+      {{- $text = printf "%s [canceled]" $text -}}
+    {{- end -}}
+    {{- $lines = $lines | append (printf "  %-5s  %s" (.time | default "") $text) -}}
+  {{- end -}}
+{{- end -}}
+{{- with .Params.registration -}}
+  {{- $lines = $lines | append "" "Registration:" (printf "  %s" .) -}}
+{{- end -}}
+{{- $lines = $lines | append "" "Full details:" (printf "  %s" .Permalink) -}}
+{{- with .Params.sponsors -}}
+  {{- $names := slice -}}
+  {{- range . -}}
+    {{- range where hugo.Data.sponsors "id" . -}}
+      {{- $names = $names | append .name -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $names -}}
+    {{- $lines = $lines | append "" (printf "This meeting is supported by %s." (delimit . ", " " and ")) -}}
+  {{- end -}}
+{{- end -}}
+{{- $lines = $lines | append
+      ""
+      "--"
+      "Tokyo Linux Users Group"
+      "https://tlug.jp/"
+-}}
+{{ delimit $lines "\n" }}

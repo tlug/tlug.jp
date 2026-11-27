@@ -125,6 +125,25 @@ Automatic behavior on meeting pages:
   are marked `STATUS:CANCELLED`; `endDate` sets the event end (default:
   start + 3 hours).
 
+### Mailing list drafts
+
+Announcement and Call for Presenters emails are generated from a meeting's
+frontmatter as plain text. A meeting opts in by restating its `outputs`
+(the section cascade sets `html` and `calendar`, so list those too):
+
+    outputs:
+      - html
+      - calendar
+      - announcement
+      - cfp
+
+That publishes `/meetings/<slug>/announcement.txt` and `cfp.txt`. Line one
+is the `Subject:`, then a blank line, then the body wrapped to 72 columns.
+URLs sit on their own lines.
+
+The CFP lists talks already on the schedule, so re-sending it after a talk
+is accepted needs no editing. Templates are in `layouts/meetings/`.
+
 Venues are defined once in [`data/locations.yaml`] (name, address, map
 links, website) and referenced by key. For a one-off venue, skip the
 registry and inline the details instead:

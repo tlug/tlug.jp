@@ -1,0 +1,71 @@
+{{- /* Plain-text Call for Presenters for the mailing list, served at
+       /meetings/<slug>/cfp.txt. Opt in per meeting via `outputs` in the
+       page's frontmatter. Line one is the subject, then a blank line,
+       then the body. */ -}}
+{{- $loc := partial "location-resolve.html" . -}}
+{{- $dateLong := partial "meeting-date.html" (dict "page" . "format" "long") -}}
+{{- $dateFull := partial "meeting-date.html" (dict "page" . "format" "full") -}}
+{{- $time := partial "meeting-time.html" . -}}
+{{- $when := $dateFull -}}
+{{- with $time -}}
+  {{- $when = printf "%s, %s" $dateFull . -}}
+{{- end -}}
+{{- $talks := slice -}}
+{{- range .Params.schedule -}}
+  {{- if and .presenter (not .canceled) -}}
+    {{- $talks = $talks | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $lines := slice
+      (printf "Subject: [cfp] %s, %s" .Title $dateLong)
+      ""
+      (printf "The next TLUG %s is on" (lower .Title))
+      (printf "  %s" $when)
+      ""
+      "We are looking for presentations, lightning talks, and demos."
+      ""
+      "You don't need to be an expert or a polished speaker. Our meetings are"
+      "small and casual, and first-time presenters are very welcome. Talks may"
+      "be given in English or Japanese."
+      ""
+      "What we're looking for:"
+      ""
+      "  Presentations (20-40 min): Linux, free and open source software,"
+      "  hardware, networking, or anything the community would find"
+      "  interesting."
+      ""
+      "  Lightning talks (~5 min): a quick show-and-tell. A tool you like, a"
+      "  problem you solved, a project you're hacking on."
+      ""
+      "  Demos: show something running. No slides required."
+-}}
+{{- with $talks -}}
+  {{- $lines = $lines | append "" "Already on the schedule:" -}}
+  {{- range . -}}
+    {{- $lines = $lines | append (printf "  %s (%s)" .title .presenter) -}}
+  {{- end -}}
+{{- end -}}
+{{- $lines = $lines | append
+      ""
+      "To propose a talk, reply to this list with a title, a rough length, and"
+      "the language you'll present in."
+      ""
+      "More on presenting:"
+      "  https://tlug.jp/presenting/"
+      ""
+      "Meeting details:"
+      (printf "  %s" .Permalink)
+-}}
+{{- with $loc.name -}}
+  {{- $lines = $lines | append "" "Venue:" (printf "  %s" .) -}}
+  {{- range $loc.address -}}
+    {{- $lines = $lines | append (printf "  %s" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- $lines = $lines | append
+      ""
+      "--"
+      "Tokyo Linux Users Group"
+      "https://tlug.jp/"
+-}}
+{{ delimit $lines "\n" }}
