@@ -5,12 +5,19 @@ params:
   meetingType: technical
   endDate: 2026-11-28T16:00:00+09:00
   location: axsh
+  virtual: https://meet.google.com/vts-yzhe-vuk
   registration: https://tlug.connpass.com/event/405600/
   sponsors:
     - axsh
   schedule:
     - time: "13:00"
       title: Opening
+    - title: Private Presentation
+      presenter: Patrick Penner
+    - title: WTF is a "Riemann Hypothesis", and Why Should Ai Care?
+      presenter: Stephen J. Turnbull
+    - title: Introduction to Ceph FS
+      presenter: Inaba Kazuhiko
     - title: Konshinkai
     - title: Auction
     - time: "16:00"

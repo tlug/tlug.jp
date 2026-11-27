@@ -36,6 +36,10 @@
                 (cond (strings.Contains $host "meetup") "Meetup" $host)) }}
     <dd><a href="{{ . }}">{{ $.Params.registrationName | default $label }}</a></dd>
     {{ end }}
+    {{ with .Params.virtual }}
+    <dt>{{ i18n "virtual" }}</dt>
+    <dd><a href="{{ . }}">{{ i18n "joinOnline" }}</a></dd>
+    {{ end }}
     {{ with .OutputFormats.Get "calendar" }}
     <dt>{{ i18n "calendar" }}</dt>
     <dd><a href="{{ .RelPermalink }}">{{ i18n "addToCalendar" }}</a></dd>

@@ -34,6 +34,12 @@ other = "参加登録"
 [registration]
 other = "参加登録"
 
+[virtual]
+other = "オンライン"
+
+[joinOnline]
+other = "オンラインで参加"
+
 [date]
 other = "日付"
 

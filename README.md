@@ -51,6 +51,7 @@ Frontmatter parameters:
                                     # feed. Omit for open-ended ("19:00–").
       time: "Doors 12:30"           # optional display override for odd cases
       location: axsh                # key into data/locations.yaml
+      virtual: https://...          # optional video call link for remote attendees
       meetingType: technical        # or nomikai, booth; only `technical`
                                     # gets the CFP and auction sections
       registration: https://...    # connpass event (optional)

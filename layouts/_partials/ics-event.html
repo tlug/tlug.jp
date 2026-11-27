@@ -32,6 +32,10 @@
 {{- with .Params.registration -}}
   {{- $desc = printf "%s\nRegistration: %s" $desc . -}}
 {{- end -}}
+{{- with .Params.virtual -}}
+  {{- $desc = printf "%s\nJoin online: %s" $desc . -}}
+  {{- $lines = $lines | append (printf "CONFERENCE;VALUE=URI;FEATURE=VIDEO,AUDIO:%s" .) -}}
+{{- end -}}
 {{- $lines = $lines | append (printf "DESCRIPTION:%s" (partial "ics-escape.html" $desc)) -}}
 {{- $lines = $lines | append "END:VEVENT" -}}
 {{- return $lines -}}

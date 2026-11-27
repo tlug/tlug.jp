@@ -34,6 +34,12 @@ other = "Register"
 [registration]
 other = "Registration"
 
+[virtual]
+other = "Online"
+
+[joinOnline]
+other = "Join online"
+
 [date]
 other = "Date"
 
