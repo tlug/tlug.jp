@@ -1,4 +1,8 @@
 # Trigger a Netlify rebuild once a day.
+#
+# Inert on this branch: GitHub only schedules workflows from the default
+# branch, which is still master, so the copy there is the one that runs.
+# Kept here so the schedule survives the default branch moving to main.
 
 name: Daily rebuild
 
