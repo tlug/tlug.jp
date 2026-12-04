@@ -1,0 +1,22 @@
+# Trigger a Netlify rebuild once a day.
+#
+# This copy lives on master because GitHub only schedules workflows from the
+# default branch, which is still master. The site itself is built from main,
+# where an identical copy is kept for when the default branch moves.
+
+name: Daily rebuild
+
+on:
+  schedule:
+    # 15:10 UTC = 00:10 JST
+    - cron: "10 15 * * *"
+  workflow_dispatch:
+
+jobs:
+  trigger-netlify-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Netlify build hook
+        run: curl -fsS -X POST "$BUILDHOOK"
+        env:
+          BUILDHOOK: ${{ secrets.BUILDHOOK }}
