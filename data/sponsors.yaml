@@ -23,7 +23,7 @@
   url: https://ciq.com
   logo: /images/sponsors/ciq.svg
   tagline: Accelerate everything
-  active: false
+  active: true
 - id: lpi
   name: Linux Professional Institute
   url: https://www.lpi.org
