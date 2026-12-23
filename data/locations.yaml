@@ -220,6 +220,14 @@ akihabara-plat-home:
     - train
   google: http://www.plathome.com/profile/location.html
   venue: http://www.plathome.com/
+akihabara-rakuzo:
+  name: Rakuzo Akihabara Ekimae
+  address:
+    - Dining Square Akihabara Bldg 3F
+    - 1-16 Kanda Sakuma-cho
+    - Chiyoda-ku, Tokyo 101-0025
+  google: https://maps.google.com/maps?ll=35.697981,139.774493&z=16&cid=16837660946716709245
+  venue: https://rakuzo.dkdining.com/akihabara/
 akihabara-safran-building:
   name: Safran Building 1.
   address:
